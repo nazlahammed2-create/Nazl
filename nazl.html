@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Gift Box — Tap 5 Times</title>
+
+<style>
+  :root{
+    --bg:#fff8fc;
+  }
+
+  *{
+    box-sizing:border-box;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    background:linear-gradient(180deg,#fff8fc,#ffe8f2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+
+  .wrap{
+    width:100%;
+    max-width:420px;
+    text-align:center;
+  }
+
+  .box{
+    width:220px;
+    height:220px;
+    border-radius:20px;
+    background:#ffe0ef;
+    border:6px solid white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    margin:0 auto;
+    box-shadow:0 18px 48px rgba(200,90,140,0.15);
+    position:relative;
+    cursor:pointer;
+    touch-action:manipulation;
+    user-select:none;
+  }
+
+  .count{
+    margin-top:8px;
+    font-weight:900;
+    color:#7a3a58;
+    background:#ffffffd0;
+    padding:6px 10px;
+    border-radius:12px;
+  }
+
+  .hint{
+    margin-top:14px;
+    color:#6e475d;
+    font-weight:700;
+  }
+
+  .message{
+    margin-top:22px;
+    font-size:24px;
+    font-weight:900;
+    color:#5a2b48;
+    display:none;
+    padding:14px;
+    border-radius:10px;
+    background:#ffffffd9;
+    box-shadow:0 10px 30px rgba(120,60,100,0.08);
+  }
+</style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div id="gift" class="box">
+      <div id="emoji" style="font-size:95px">🎁</div>
+      <div id="count" class="count">0 / 5</div>
+    </div>
+
+    <div id="hint" class="hint">Tap the gift 5 times</div>
+
+    <div id="message" class="message">HAI DEVEPRIYA SUGHALLE</div>
+
+  </div>
+
+<script>
+  let gift = document.getElementById("gift");
+  let countEl = document.getElementById("count");
+  let message = document.getElementById("message");
+  let hint = document.getElementById("hint");
+
+  let clicks = 0;
+  const REQUIRED = 5;
+  let opened = false;
+
+  function updateCount(){
+    countEl.innerText = clicks + " / " + REQUIRED;
+  }
+
+  function handleTap(){
+    if(opened) return;
+
+    clicks++;
+    updateCount();
+
+    // animation
+    gift.style.transform = "scale(1.08)";
+    setTimeout(()=> gift.style.transform = "scale(1)", 120);
+
+    if(navigator.vibrate) navigator.vibrate(30);
+
+    if(clicks >= REQUIRED){
+      openGift();
+    }
+  }
+
+  // FIXED TOUCH for all phones
+  gift.addEventListener("click", handleTap);
+  gift.addEventListener("touchstart", (e)=>{
+    e.preventDefault();
+    handleTap();
+  }, {passive:false});
+
+  function openGift(){
+    opened = true;
+    hint.style.display = "none";
+
+    // fade box
+    gift.style.opacity = "0.1";
+
+    // show centered message
+    message.style.display = "block";
+    message.style.opacity = "0";
+
+    message.animate([
+      { opacity:0, transform:"translateY(10px)" },
+      { opacity:1, transform:"translateY(0)" }
+    ], {duration:300, easing:"ease-out"});
+
+    setTimeout(()=>{ message.style.opacity = "1"; }, 300);
+  }
+</script>
+</body>
+</html>
+
